@@ -1,0 +1,308 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * EKASI GRILLZ SA — Design System
+ * Luxury street-food fusion: deep charcoal, fiery ember orange,
+ * neon red and metallic gold. Bebas Neue display / Inter body.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand colors */
+  --color-ember: var(--ember);
+  --color-neon: var(--neon);
+  --color-gold: var(--gold);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-deep: var(--charcoal-deep);
+
+  /* Typography */
+  --font-display: "Bebas Neue", "Anton", "Impact", sans-serif;
+  --font-sans: "Inter", "Open Sans", system-ui, sans-serif;
+
+  /* Animations */
+  --animate-flicker: flicker 2.6s ease-in-out infinite;
+  --animate-pulse-glow: pulse-glow 2.4s ease-in-out infinite;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+:root {
+  --radius: 0.625rem;
+
+  /* Deep charcoal base (#1C1C1C family) */
+  --charcoal: oklch(0.235 0.004 49);
+  --charcoal-deep: oklch(0.185 0.004 49);
+  --background: oklch(0.205 0.004 49);
+  --foreground: oklch(0.965 0.006 90);
+  --card: oklch(0.245 0.005 49);
+  --card-foreground: oklch(0.965 0.006 90);
+  --popover: oklch(0.235 0.005 49);
+  --popover-foreground: oklch(0.965 0.006 90);
+
+  /* Fiery orange (#FF4500) */
+  --ember: oklch(0.655 0.215 36);
+  --primary: oklch(0.655 0.215 36);
+  --primary-foreground: oklch(0.145 0.01 49);
+
+  --secondary: oklch(0.285 0.007 49);
+  --secondary-foreground: oklch(0.94 0.008 90);
+  --muted: oklch(0.275 0.006 49);
+  --muted-foreground: oklch(0.71 0.012 70);
+
+  /* Metallic gold (#FFD700) */
+  --gold: oklch(0.875 0.165 95);
+  --accent: oklch(0.875 0.165 95);
+  --accent-foreground: oklch(0.165 0.01 49);
+
+  /* Neon red (#FF2E2E) */
+  --neon: oklch(0.63 0.235 28);
+  --destructive: oklch(0.63 0.235 28);
+  --destructive-foreground: oklch(0.97 0.005 90);
+
+  --border: oklch(0.325 0.008 49);
+  --input: oklch(0.325 0.008 49);
+  --ring: oklch(0.655 0.215 36);
+
+  --chart-1: oklch(0.655 0.215 36);
+  --chart-2: oklch(0.875 0.165 95);
+  --chart-3: oklch(0.63 0.235 28);
+  --chart-4: oklch(0.55 0.12 60);
+  --chart-5: oklch(0.72 0.16 70);
+
+  --sidebar: oklch(0.185 0.004 49);
+  --sidebar-foreground: oklch(0.965 0.006 90);
+  --sidebar-primary: oklch(0.655 0.215 36);
+  --sidebar-primary-foreground: oklch(0.145 0.01 49);
+  --sidebar-accent: oklch(0.275 0.006 49);
+  --sidebar-accent-foreground: oklch(0.94 0.008 90);
+  --sidebar-border: oklch(0.325 0.008 49);
+  --sidebar-ring: oklch(0.655 0.215 36);
+
+  /* Effects */
+  --gradient-fire: linear-gradient(100deg, var(--gold), var(--ember) 48%, var(--neon));
+  --gradient-coal: linear-gradient(180deg, transparent, var(--charcoal-deep));
+  --shadow-ember: 0 0 22px color-mix(in oklab, var(--ember) 45%, transparent),
+    0 0 70px color-mix(in oklab, var(--ember) 16%, transparent);
+  --shadow-gold: 0 0 20px color-mix(in oklab, var(--gold) 40%, transparent),
+    0 0 60px color-mix(in oklab, var(--gold) 14%, transparent);
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  42% { opacity: 0.82; }
+  46% { opacity: 0.96; }
+  72% { opacity: 0.78; }
+  78% { opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 14px color-mix(in oklab, var(--ember) 35%, transparent); }
+  50% { box-shadow: 0 0 30px color-mix(in oklab, var(--ember) 60%, transparent), 0 0 80px color-mix(in oklab, var(--ember) 22%, transparent); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Brand utilities ---------- */
+
+@utility text-gradient-fire {
+  background-image: var(--gradient-fire);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-ember {
+  box-shadow: var(--shadow-ember);
+}
+
+@utility glow-gold {
+  box-shadow: var(--shadow-gold);
+}
+
+@utility text-glow {
+  text-shadow: 0 0 18px color-mix(in oklab, var(--ember) 55%, transparent),
+    0 0 50px color-mix(in oklab, var(--ember) 25%, transparent);
+}
+
+@utility text-glow-gold {
+  text-shadow: 0 0 16px color-mix(in oklab, var(--gold) 50%, transparent);
+}
+
+@utility surface-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+
+  &:hover {
+    border-color: color-mix(in oklab, var(--ember) 55%, var(--border));
+    box-shadow: 0 0 28px color-mix(in oklab, var(--ember) 22%, transparent);
+    transform: translateY(-4px);
+  }
+}
+
+/* Glowing nav link with animated neon underline */
+@utility nav-link {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  color: var(--muted-foreground);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 2px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: right;
+    background-image: var(--gradient-fire);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover {
+    color: var(--foreground);
+    text-shadow: 0 0 14px color-mix(in oklab, var(--ember) 50%, transparent);
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@utility nav-link-active {
+  color: var(--foreground);
+  text-shadow: 0 0 14px color-mix(in oklab, var(--ember) 50%, transparent);
+
+  &::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Inputs that glow on focus */
+@utility input-glow {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:focus-visible {
+    border-color: var(--ember);
+    box-shadow: 0 0 0 1px var(--ember), 0 0 22px color-mix(in oklab, var(--ember) 35%, transparent);
+  }
+}
+
+/* Subtle smoke/grain texture overlay */
+@utility smoke-overlay {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    background:
+      radial-gradient(ellipse 70% 45% at 20% 0%, color-mix(in oklab, var(--ember) 7%, transparent), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 100%, color-mix(in oklab, var(--neon) 5%, transparent), transparent 65%);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.03em;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--ember) 70%, transparent);
+    color: var(--foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--charcoal-deep);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--ember) 55%, var(--charcoal));
+    border-radius: 8px;
+  }
+}
